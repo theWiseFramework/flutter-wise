@@ -14,7 +14,7 @@ Flutter Wise is a VS Code extension that provides:
 
 ### 1. New Flutter Project
 
-In the **Flutter Wise** activity bar container, the **New Flutter Project** view runs `flutter create` for you. You can set the parent folder, folder name, project name, description, app ID, target platforms, template and extra arguments. The new project opens in a new window.
+Click **New Flutter Project** in the **Flutter Wise** activity bar container to open a full-page form that runs `flutter create` for you. It shows the exact command as you fill it in. You can set the parent folder, folder name, project name, description, app ID, target platforms, template and extra arguments. The new project opens in a new window.
 
 ### 2. Devices (ADB)
 
@@ -43,6 +43,7 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 
 ## Commands
 
+- `Flutter Wise: New Flutter Project`
 - `Flutter Wise: Refresh Devices`
 - `Flutter Wise: Connect Device`
 - `Flutter Wise: Connect Device by IP`

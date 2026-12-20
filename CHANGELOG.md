@@ -8,6 +8,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Changed
 
+- New Flutter Project now opens as a full page from a button in the sidebar, with template cards, inline errors and a live command preview.
 - Flutter Wise icons are now added to the vscode-icons theme with a switch in the new Settings view. The standalone `Flutter Wise Icons` theme is gone.
 
 ### Removed

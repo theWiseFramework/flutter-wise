@@ -32,6 +32,10 @@
   "contributes": {
     "commands": [
       {
+        "command": "flutterWise.newProject.open",
+        "title": "Flutter Wise: New Flutter Project"
+      },
+      {
         "command": "flutterWise.devices.refresh",
         "title": "Flutter Wise: Refresh Devices"
       },
@@ -72,22 +76,30 @@
     "views": {
       "flutterWiseContainer": [
         {
+          "id": "flutterWiseNewProjectView",
+          "name": "New Project",
+          "initialSize": 1
+        },
+        {
           "id": "flutterWiseDevicesView",
           "name": "Devices",
-          "type": "webview"
+          "type": "webview",
+          "initialSize": 4
         },
         {
           "id": "flutterWiseSettingsView",
           "name": "Settings",
-          "type": "webview"
-        },
-        {
-          "id": "flutterWiseNewProjectView",
-          "name": "New Flutter Project",
-          "type": "webview"
+          "type": "webview",
+          "initialSize": 1
         }
       ]
     },
+    "viewsWelcome": [
+      {
+        "view": "flutterWiseNewProjectView",
+        "contents": "[New Flutter Project](command:flutterWise.newProject.open)"
+      }
+    ],
     "capabilities": {
       "virtualWorkspaces": true,
       "untrustedWorkspaces": {
