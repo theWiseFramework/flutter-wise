@@ -4,43 +4,21 @@
   <img src="https://raw.githubusercontent.com/theWiseFramework/flutter-wise/refs/heads/main/assets/product/logo.png" alt="Flutter Wise Logo" width="180" />
 </p>
 
-Flutter Wise is a VS Code extension for Flutter teams that combines:
+Flutter Wise is a VS Code extension that provides:
 
-- workspace setup automation
-- module scaffolding for a `lib/modules` architecture
+- a form for creating new Flutter projects
 - Android device discovery and wireless ADB pairing tools
-- custom Flutter-focused file icons and dark theme
+- a Flutter-focused file icon theme
 
 ## Features
 
-### 1. Workspace Setup (and Undo)
+### 1. New Flutter Project
 
-Run `Flutter Wise: Setup Workspace` to:
+In the **Flutter Wise** activity bar container, the **New Flutter Project** view runs `flutter create` for you. You can set the parent folder, folder name, project name, description, app ID, target platforms, template and extra arguments. The new project opens in a new window.
 
-- apply recommended `files.exclude` and `search.exclude` patterns for Flutter projects
-- mark the workspace as initialized
-- switch to the Flutter Wise icon theme (configurable)
-- store your previous icon theme so it can be restored later
+### 2. Devices (ADB)
 
-Run `Flutter Wise: Undo Workspace Setup` to remove only the patterns and icon-theme changes added by Flutter Wise.
-
-### 2. Create Flutter Module
-
-Right-click `lib/modules` and run `Flutter Wise: Create Flutter Module`.
-
-This creates a module with starter files:
-
-- `model/<name>_model.dart`
-- `controller/<name>_ctrl.dart`
-- `view/pages/<name>_page.dart`
-- `routes.dart`
-- `<name>.dart` barrel
-
-It also appends an export entry to `lib/modules/modules.dart` when missing.
-
-### 3. Devices Sidebar (ADB)
-
-In the **Flutter Wise** activity bar container, the **Devices** view provides:
+The **Devices** view provides:
 
 - ADB status checks
 - connected device list
@@ -52,20 +30,12 @@ In the **Flutter Wise** activity bar container, the **Devices** view provides:
 
 The QR flow opens a webview QR panel, waits for mDNS pairing discovery, pairs with `adb pair`, and attempts automatic `adb connect`.
 
-### 4. Theme and Icon Theme
+### 3. Icon Theme
 
-Flutter Wise still ships with:
-
-- `Flutter Wise Dark Theme`
-- `Flutter Wise Icons`
-
-You can use these independently, or let workspace setup apply the icon theme automatically.
+Run `Preferences: File Icon Theme` and choose `Flutter Wise Icons`.
 
 ## Commands
 
-- `Flutter Wise: Setup Workspace`
-- `Flutter Wise: Undo Workspace Setup`
-- `Flutter Wise: Create Flutter Module`
 - `Flutter Wise: Refresh Devices`
 - `Flutter Wise: Connect Device`
 - `Flutter Wise: Connect Device by IP`
@@ -74,8 +44,8 @@ You can use these independently, or let workspace setup apply the icon theme aut
 
 ## Requirements
 
-- VS Code `1.109.0` or newer
-- Flutter project/workspace
+- VS Code `1.77.0` or newer
+- Flutter SDK for creating projects
 - Android platform-tools (`adb`) installed for device features
 
 `adb` is resolved from:
@@ -84,19 +54,6 @@ You can use these independently, or let workspace setup apply the icon theme aut
 2. VS Code settings: `android.androidSdkPath` or `flutter.androidSdkPath`
 3. macOS default: `~/Library/Android/sdk`
 4. PATH fallback (`adb`)
-
-## Extension Settings
-
-- `flutterWise.autoExcludeGeneratedFiles` (default: `true`)
-- `flutterWise.useIconTheme` (default: `true`)
-- `flutterWise.preferredIconThemeId` (default: `flutter-wise-icons`)
-
-State-tracking settings used internally:
-
-- `flutterWise.initialized`
-- `flutterWise.appliedFilesExclude`
-- `flutterWise.appliedSearchExclude`
-- `flutterWise.previousIconTheme`
 
 ## Installation
 
@@ -111,11 +68,6 @@ State-tracking settings used internally:
 1. Open extensions in your Open VSX-based editor (for example, VSCodium).
 2. Search for `Flutter Wise`.
 3. Click **Install**.
-
-## Notes
-
-- The module creation command is intentionally limited to `lib/modules`.
-- A **Shortcuts** sidebar exists and is currently marked as coming soon.
 
 ## License
 

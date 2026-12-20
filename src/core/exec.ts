@@ -1,7 +1,5 @@
 import * as vscode from "vscode";
 import { execFile } from "node:child_process";
-import * as fs from "node:fs/promises";
-import * as path from "node:path";
 
 export type ExecResult = { stdout: string; stderr: string; code: number };
 
@@ -39,15 +37,4 @@ export function showToolMissing(tool: string) {
   vscode.window.showWarningMessage(
     `Flutter Wise: "${tool}" not found in PATH. Install Android platform-tools / Android SDK tools and ensure "${tool}" is available.`,
   );
-}
-
-
-
-export async function fileExists(p: string) {
-  try {
-    await fs.access(p);
-    return true;
-  } catch {
-    return false;
-  }
 }
