@@ -23,7 +23,18 @@ const esbuildProblemMatcherPlugin = {
 	},
 };
 
+/** Browser libraries the pages load, copied next to the bundle (node_modules isn't packaged). */
+function copyVendor() {
+	const fs = require("fs");
+	fs.mkdirSync("dist/vendor", { recursive: true });
+	fs.copyFileSync(
+		"node_modules/lottie-web/build/player/lottie_light.min.js",
+		"dist/vendor/lottie_light.min.js",
+	);
+}
+
 async function main() {
+	copyVendor();
 	const ctx = await esbuild.context({
 		entryPoints: [
 			'src/extension.ts'

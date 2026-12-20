@@ -1,0 +1,452 @@
+:root {
+  --border: var(
+    --vscode-widget-border,
+    color-mix(in srgb, var(--vscode-foreground) 18%, transparent)
+  );
+  --muted: var(--vscode-descriptionForeground);
+  --accent: var(--vscode-focusBorder);
+  --selected: var(--vscode-button-background, var(--vscode-focusBorder));
+  --warn: var(--vscode-editorWarning-foreground, #cca700);
+  --ok: var(--vscode-testing-iconPassed, #73c991);
+  --template-col: color-mix(in srgb, var(--selected) 7%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 28px 24px 48px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  line-height: 1.45;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.85em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.title p {
+  margin: 4px 0 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+input[type="text"],
+input[type="search"] {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--vscode-input-border, var(--border));
+  border-radius: 4px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+#search {
+  width: 220px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  margin: 0;
+  accent-color: var(--selected);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primary,
+button.secondary {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+button.primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+button.primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+button.secondary {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+button.secondary:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button.icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+button.icon:hover {
+  background: var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground));
+  color: var(--vscode-foreground);
+}
+
+button.delete:hover {
+  color: var(--vscode-errorForeground);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Table */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th + th,
+th + td,
+td + td {
+  border-left: 1px solid var(--border);
+}
+
+.key-col {
+  width: 280px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 10px 8px;
+  background: var(--vscode-editor-background);
+  vertical-align: bottom;
+}
+
+thead th.key-col {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.is-template {
+  background: var(--template-col);
+}
+
+thead .is-template {
+  background: color-mix(in srgb, var(--selected) 7%, var(--vscode-editor-background));
+  box-shadow: inset 0 2px 0 var(--selected);
+}
+
+.lang-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.locale {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.lang-name {
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.bar {
+  flex: 1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--vscode-foreground) 12%, transparent);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--warn);
+}
+
+.fill.full {
+  background: var(--ok);
+}
+
+.pct {
+  min-width: 36px;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 500;
+  text-align: right;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 17px;
+  margin-top: 4px;
+}
+
+.badge {
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.badge.template {
+  background: color-mix(in srgb, var(--selected) 22%, transparent);
+}
+
+.badge.warn {
+  background: color-mix(in srgb, var(--warn) 20%, transparent);
+  color: var(--warn);
+}
+
+.badge.error {
+  background: color-mix(in srgb, var(--vscode-errorForeground) 18%, transparent);
+  color: var(--vscode-errorForeground);
+  cursor: help;
+}
+
+tbody tr:hover > * {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+/* Cells */
+
+.key-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+input.key,
+input.desc,
+textarea.value {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+}
+
+input.key:hover,
+input.desc:hover,
+textarea.value:hover {
+  border-color: var(--vscode-input-border, var(--border));
+}
+
+input.key:focus,
+input.desc:focus,
+textarea.value:focus {
+  border-color: var(--accent);
+  background: var(--vscode-input-background);
+  outline: none;
+}
+
+input.key {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: var(--vscode-editor-font-size, inherit);
+  font-weight: 600;
+}
+
+input.desc {
+  height: 24px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.key-row .delete {
+  visibility: hidden;
+}
+
+tr:hover .key-row .delete,
+.key-row:focus-within .delete {
+  visibility: visible;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 3px 0 0 8px;
+}
+
+.chip {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vscode-charts-blue, #3794ff) 18%, transparent);
+  color: var(--vscode-charts-blue, #3794ff);
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 0.82em;
+}
+
+textarea.value {
+  display: block;
+  min-height: 28px;
+  padding: 4px 8px;
+  overflow: hidden;
+  font: inherit;
+  line-height: 1.4;
+  resize: none;
+}
+
+textarea.value.missing {
+  border: 1px dashed color-mix(in srgb, var(--warn) 60%, transparent);
+  background: color-mix(in srgb, var(--warn) 6%, transparent);
+}
+
+textarea.value.missing::placeholder {
+  color: var(--warn);
+  font-style: italic;
+}
+
+textarea.value.problem {
+  border-color: color-mix(in srgb, var(--warn) 80%, transparent);
+}
+
+.problem-text {
+  margin: 4px 2px 0;
+  color: var(--warn);
+  font-size: 0.85em;
+}
+
+.copy-template {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vscode-textLink-foreground);
+  font-size: 0.85em;
+  visibility: hidden;
+}
+
+td:hover .copy-template,
+td:focus-within .copy-template {
+  visibility: visible;
+}
+
+.copy-template:hover {
+  text-decoration: underline;
+}
+
+td.unavailable {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--vscode-foreground) 5%, transparent) 6px 12px
+  );
+}
+
+.empty {
+  margin: 14px 2px 0;
+}
+
+/* Add a message */
+
+.add-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#newKey {
+  width: 240px;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+#newText {
+  flex: 1 1 280px;
+}
+
+.error {
+  color: var(--vscode-errorForeground);
+  font-size: 0.9em;
+}

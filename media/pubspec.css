@@ -1,0 +1,519 @@
+:root {
+  --border: var(
+    --vscode-widget-border,
+    color-mix(in srgb, var(--vscode-foreground) 18%, transparent)
+  );
+  --muted: var(--vscode-descriptionForeground);
+  --accent: var(--vscode-focusBorder);
+  --selected: var(--vscode-button-background, var(--vscode-focusBorder));
+  --warn: var(--vscode-editorWarning-foreground, #cca700);
+  --bad: var(--vscode-errorForeground, #f85149);
+  --ok: var(--vscode-testing-iconPassed, #73c991);
+  --mono: var(--vscode-editor-font-family, monospace);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  line-height: 1.45;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.88em;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.warn-text {
+  color: var(--warn);
+}
+
+input[type="text"],
+input[type="search"] {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--vscode-input-border, var(--border));
+  border-radius: 4px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+button.primary,
+button.secondary {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+button.primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--vscode-button-hoverBackground);
+}
+
+button.secondary {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button.icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+}
+
+button.icon:hover {
+  background: var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground));
+  color: var(--vscode-foreground);
+}
+
+button.icon.danger:hover {
+  color: var(--bad);
+}
+
+button.icon.suggest {
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  color: var(--warn);
+}
+
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vscode-textLink-foreground);
+}
+
+button.link:hover {
+  text-decoration: underline;
+}
+
+.small-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font-family: var(--mono);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.small-btn.warn {
+  background: color-mix(in srgb, var(--warn) 75%, #000);
+  color: #fff;
+}
+
+.small-btn.ghost {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner.error {
+  padding: 10px 14px;
+  border: 1px solid var(--bad);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+}
+
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border);
+  border-top-color: var(--selected);
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Top bar */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.pkg-name {
+  font-family: var(--mono);
+  font-size: 1.35em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.sdk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.sdk input {
+  width: 96px;
+  height: 24px;
+  font-family: var(--mono);
+}
+
+.version-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.version {
+  width: 104px;
+  height: 26px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-family: var(--mono) !important;
+  font-weight: 600;
+}
+
+.bumps {
+  display: flex;
+}
+
+.bumps button {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+
+.bumps button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--selected) 18%, transparent);
+  color: var(--vscode-foreground);
+}
+
+/* Stats and actions */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.88em;
+}
+
+.stat.has-updates {
+  border-color: color-mix(in srgb, var(--selected) 60%, var(--border));
+}
+
+.busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+/* Tables */
+
+.pkg-section {
+  margin-bottom: 18px;
+}
+
+.pkg-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 1em;
+}
+
+.count {
+  padding: 0 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--vscode-foreground) 10%, transparent);
+  color: var(--muted);
+  font-size: 0.75em;
+  line-height: 18px;
+}
+
+table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+tbody tr:hover td {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.w-constraint {
+  width: 150px;
+}
+
+.w-version {
+  width: 110px;
+}
+
+.w-latest {
+  width: 150px;
+}
+
+.w-actions {
+  width: 170px;
+}
+
+.pkg-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pkg-link,
+.pkg-plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+.pkg-link:hover {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: underline;
+}
+
+input.constraint {
+  width: 100%;
+  border-color: transparent;
+  background: transparent;
+  font-family: var(--mono);
+}
+
+input.constraint:hover {
+  border-color: var(--vscode-input-border, var(--border));
+}
+
+input.constraint:focus {
+  border-color: var(--accent);
+  background: var(--vscode-input-background);
+  outline: none;
+}
+
+td.mono,
+td .mono {
+  font-size: 0.92em;
+}
+
+td.small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row-actions > * + * {
+  margin-left: 2px;
+}
+
+.badge {
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 17px;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.badge.source {
+  background: color-mix(in srgb, var(--vscode-foreground) 10%, transparent);
+  color: var(--muted);
+  cursor: default;
+}
+
+.badge.bad {
+  background: color-mix(in srgb, var(--bad) 18%, transparent);
+  color: var(--bad);
+}
+
+.badge.warn {
+  background: color-mix(in srgb, var(--warn) 20%, transparent);
+  color: var(--warn);
+}
+
+.badge.update {
+  background: color-mix(in srgb, var(--selected) 22%, transparent);
+  color: var(--vscode-foreground);
+}
+
+/* Flutter */
+
+.flutter-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+/* Compact sizing: the table is the focus. */
+.toolbar button.primary,
+.toolbar button.secondary {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 0.92em;
+}
+
+input.constraint {
+  height: 24px;
+}
+
+td .small-btn {
+  height: 22px;
+}
+
+td button.icon {
+  height: 22px;
+  min-width: 22px;
+}

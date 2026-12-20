@@ -87,6 +87,23 @@
         "command": "flutterWise.builds.open",
         "title": "Flutter Wise: Show Builds",
         "icon": "$(package)"
+      },
+      {
+        "command": "flutterWise.assets.open",
+        "title": "Flutter Wise: Show Assets",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "flutterWise.pubspec.openView",
+        "title": "Open pubspec View",
+        "category": "Flutter Wise",
+        "icon": "$(package)"
+      },
+      {
+        "command": "flutterWise.identity.open",
+        "title": "Show App Identity & Flavors",
+        "category": "Flutter Wise",
+        "icon": "$(device-mobile)"
       }
     ],
     "customEditors": [
@@ -106,6 +123,26 @@
         "selector": [
           {
             "filenamePattern": "**/.vscode/launch.json"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "flutterWise.translationsEditor",
+        "displayName": "Flutter Wise Translations",
+        "selector": [
+          {
+            "filenamePattern": "*.arb"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "flutterWise.pubspecEditor",
+        "displayName": "Flutter Wise pubspec",
+        "selector": [
+          {
+            "filenamePattern": "pubspec.yaml"
           }
         ],
         "priority": "default"
@@ -136,6 +173,18 @@
         {
           "command": "flutterWise.builds.open",
           "when": "flutterWise.isFlutterProject"
+        },
+        {
+          "command": "flutterWise.assets.open",
+          "when": "flutterWise.isFlutterProject"
+        },
+        {
+          "command": "flutterWise.pubspec.openView",
+          "when": "resourceFilename == pubspec.yaml"
+        },
+        {
+          "command": "flutterWise.identity.open",
+          "when": "flutterWise.isFlutterProject"
         }
       ],
       "editor/title": [
@@ -148,6 +197,11 @@
           "command": "flutterWise.launch.openView",
           "when": "flutterWise.isFlutterProject && resourcePath =~ /[\\\\/]\\.vscode[\\\\/]launch\\.json$/ && activeEditor == workbench.editors.files.textFileEditor",
           "group": "navigation"
+        },
+        {
+          "command": "flutterWise.pubspec.openView",
+          "when": "resourceFilename == pubspec.yaml && activeEditor == workbench.editors.files.textFileEditor",
+          "group": "navigation"
         }
       ],
       "explorer/context": [
@@ -157,8 +211,18 @@
           "group": "navigation@9"
         },
         {
+          "command": "flutterWise.assets.open",
+          "when": "flutterWise.isFlutterProject && explorerResourceIsFolder && (resourcePath =~ /[\\\\/]assets([\\\\/].*)?$/ || resourceFilename =~ /^(images|img|icons|fonts|audio|sounds|music|sfx|lottie|animations|media|videos|shaders)$/)",
+          "group": "navigation@9"
+        },
+        {
           "command": "flutterWise.launch.openView",
           "when": "flutterWise.isFlutterProject && resourcePath =~ /[\\\\/]\\.vscode[\\\\/]launch\\.json$/",
+          "group": "navigation@9"
+        },
+        {
+          "command": "flutterWise.identity.open",
+          "when": "flutterWise.isFlutterProject && explorerResourceIsFolder && resourceFilename =~ /^(android|ios)$/",
           "group": "navigation@9"
         }
       ],
@@ -218,12 +282,14 @@
     "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.27.2",
     "eslint": "^9.39.2",
+    "lottie-web": "^5.13.0",
     "npm-run-all": "^4.1.5",
     "qrcode-generator": "^2.0.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.54.0"
   },
   "dependencies": {
-    "jsonc-parser": "^3.3.1"
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.9.1"
   }
 }
