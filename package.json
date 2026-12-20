@@ -67,6 +67,23 @@
       {
         "command": "flutterWise.icons.remove",
         "title": "Flutter Wise: Remove Icons from vscode-icons"
+      },
+      {
+        "command": "flutterWise.env.openView",
+        "title": "Flutter Wise: Open Environments View",
+        "icon": "$(table)"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "flutterWise.envEditor",
+        "displayName": "Flutter Wise Environments",
+        "selector": [
+          {
+            "filenamePattern": "**/env/*.json"
+          }
+        ],
+        "priority": "default"
       }
     ],
     "menus": {
@@ -78,6 +95,17 @@
         {
           "command": "flutterWise.devices.stop",
           "when": "false"
+        },
+        {
+          "command": "flutterWise.env.openView",
+          "when": "resourcePath =~ /[\\\\/]env[\\\\/][^\\\\/]+\\.json$/"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "flutterWise.env.openView",
+          "when": "resourcePath =~ /[\\\\/]env[\\\\/][^\\\\/]+\\.json$/ && activeEditor == workbench.editors.files.textFileEditor",
+          "group": "navigation"
         }
       ],
       "view/title": [
