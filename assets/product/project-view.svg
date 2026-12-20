@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A project folder… -->
+  <path d="M2.75 7V18.25a1.5 1.5 0 0 0 1.5 1.5h15.5a1.5 1.5 0 0 0 1.5-1.5V8.75a1.5 1.5 0 0 0-1.5-1.5h-7.5L10.1 5a1.5 1.5 0 0 0-1.15-.55H4.25A1.5 1.5 0 0 0 2.75 6z"/>
+  <!-- …with a small file tree inside: a trunk and two branches. -->
+  <path d="M7.5 10.25v6h5.5"/>
+  <path d="M7.5 12.5h3"/>
+  <circle cx="12.75" cy="12.5" r="1.5" fill="#000" stroke="none"/>
+  <circle cx="15.25" cy="16.25" r="1.5" fill="#000" stroke="none"/>
+</svg>

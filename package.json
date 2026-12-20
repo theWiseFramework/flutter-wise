@@ -104,6 +104,32 @@
         "title": "Show App Identity & Flavors",
         "category": "Flutter Wise",
         "icon": "$(device-mobile)"
+      },
+      {
+        "command": "flutterWise.project.refresh",
+        "title": "Refresh",
+        "category": "Flutter Wise",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "flutterWise.project.revealInExplorer",
+        "title": "Reveal in Explorer",
+        "category": "Flutter Wise"
+      },
+      {
+        "command": "flutterWise.project.revealInOS",
+        "title": "Reveal in File Manager",
+        "category": "Flutter Wise"
+      },
+      {
+        "command": "flutterWise.project.copyPath",
+        "title": "Copy Path",
+        "category": "Flutter Wise"
+      },
+      {
+        "command": "flutterWise.project.copyRelativePath",
+        "title": "Copy Relative Path",
+        "category": "Flutter Wise"
       }
     ],
     "customEditors": [
@@ -185,6 +211,26 @@
         {
           "command": "flutterWise.identity.open",
           "when": "flutterWise.isFlutterProject"
+        },
+        {
+          "command": "flutterWise.project.refresh",
+          "when": "false"
+        },
+        {
+          "command": "flutterWise.project.revealInExplorer",
+          "when": "false"
+        },
+        {
+          "command": "flutterWise.project.revealInOS",
+          "when": "false"
+        },
+        {
+          "command": "flutterWise.project.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "flutterWise.project.copyRelativePath",
+          "when": "false"
         }
       ],
       "editor/title": [
@@ -231,6 +277,33 @@
           "command": "flutterWise.newProject.open",
           "when": "view == flutterWiseView",
           "group": "navigation@1"
+        },
+        {
+          "command": "flutterWise.project.refresh",
+          "when": "view == flutterWise.project",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "flutterWise.project.revealInExplorer",
+          "when": "view == flutterWise.project && viewItem =~ /^flutterWise\\.(file|folder|envFile)$/",
+          "group": "navigation@1"
+        },
+        {
+          "command": "flutterWise.project.revealInOS",
+          "when": "view == flutterWise.project && viewItem =~ /^flutterWise\\.(file|folder|envFile)$/",
+          "group": "navigation@2"
+        },
+        {
+          "command": "flutterWise.project.copyPath",
+          "when": "view == flutterWise.project && viewItem =~ /^flutterWise\\.(file|folder|envFile)$/",
+          "group": "6_copypath@1"
+        },
+        {
+          "command": "flutterWise.project.copyRelativePath",
+          "when": "view == flutterWise.project && viewItem =~ /^flutterWise\\.(file|folder|envFile)$/",
+          "group": "6_copypath@2"
         }
       ]
     },
@@ -240,6 +313,11 @@
           "id": "flutterWiseContainer",
           "title": "Flutter Wise",
           "icon": "assets/product/simple-logo.svg"
+        },
+        {
+          "id": "flutterWiseProjectContainer",
+          "title": "Flutter Project",
+          "icon": "assets/product/project-view.svg"
         }
       ]
     },
@@ -250,12 +328,29 @@
           "id": "flutterWiseView",
           "name": "Flutter Wise"
         }
+      ],
+      "flutterWiseProjectContainer": [
+        {
+          "id": "flutterWise.project",
+          "name": "Project",
+          "when": "config.flutterWise.projectView.enabled && flutterWise.isFlutterProject"
+        }
       ]
     },
     "capabilities": {
       "virtualWorkspaces": true,
       "untrustedWorkspaces": {
         "supported": true
+      }
+    },
+    "configuration": {
+      "title": "Flutter Wise",
+      "properties": {
+        "flutterWise.projectView.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the Project view: a Flutter-focused tree in the Flutter Wise sidebar with builds, assets, translations, environments, launch configurations, pubspec and app identity. Only shown in Flutter projects."
+        }
       }
     }
   },

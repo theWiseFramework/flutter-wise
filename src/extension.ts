@@ -9,6 +9,7 @@ import { registerNewProject } from "./newProject/panel";
 import { registerTranslations } from "./translations/editor";
 import { registerPubspec } from "./pubspec/editor";
 import { registerIdentity } from "./identity/panel";
+import { registerProjectView } from "./projectView/tree";
 import { FlutterWiseSidebarProvider } from "./sidebar/home/webviewProvider";
 
 export function activate(context: vscode.ExtensionContext) {
@@ -26,6 +27,7 @@ export function activate(context: vscode.ExtensionContext) {
   // Each entry is one switch in the sidebar's Settings section.
   const sidebar = new FlutterWiseSidebarProvider(context.extensionUri, devices, [
     registerIcons(context),
+    registerProjectView(context),
   ]);
   context.subscriptions.push(...sidebar.register());
 }
