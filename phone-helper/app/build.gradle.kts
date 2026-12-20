@@ -11,17 +11,17 @@ val signing = rootProject.file("keystore.properties").takeIf { it.exists() }?.le
 }
 
 android {
-    namespace = "com.wiseframework.flutterhelper"
+    namespace = "com.lewiseman.flutter_wise"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.wiseframework.flutterhelper"
+        applicationId = "com.lewiseman.flutter_wise"
         // Android 11, the first version with Wireless debugging.
         minSdk = 30
         targetSdk = 36
         // Raise this with every change, so that the extension offers the update.
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {

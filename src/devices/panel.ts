@@ -132,7 +132,7 @@ export class AddDevicePanel implements vscode.Disposable {
     }
     const action = phone.helper === "outdated" ? "Update" : "Install";
     const choice = await vscode.window.showInformationMessage(
-      `${action} Flutter Wise Helper on ${phone.name}?`,
+      `${action} the Flutter Wise app on ${phone.name}?`,
       {
         modal: true,
         detail:

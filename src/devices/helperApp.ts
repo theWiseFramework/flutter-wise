@@ -3,7 +3,7 @@ import * as path from "node:path";
 import type { ExecResult } from "../core/exec";
 
 /** The Android app in phone-helper/, which turns Wireless debugging on and off. */
-const PACKAGE = "com.wiseframework.flutterhelper";
+const PACKAGE = "com.lewiseman.flutter_wise";
 const TILE = `${PACKAGE}/.DebuggingTile`;
 const PERMISSION = "android.permission.WRITE_SECURE_SETTINGS";
 
@@ -65,7 +65,7 @@ export function installProblem(output: string): string {
   const code = /INSTALL_[A-Z_]+/.exec(output)?.[0];
   switch (code) {
     case "INSTALL_FAILED_UPDATE_INCOMPATIBLE":
-      return "The phone has a copy of the app from another source. Uninstall Flutter Wise Helper on the phone, then try again.";
+      return "The phone has a copy of the app from another source. Uninstall Flutter Wise on the phone, then try again.";
     case "INSTALL_FAILED_USER_RESTRICTED":
       return 'The phone blocked it. Accept the prompt on the phone, or turn on "Install via USB" in Developer options, then try again.';
     case "INSTALL_FAILED_VERSION_DOWNGRADE":

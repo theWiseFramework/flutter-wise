@@ -8,6 +8,7 @@ Flutter Wise is a VS Code extension that provides:
 
 - a form for creating new Flutter projects
 - a live list of your phones, emulators and simulators, with cable-free pairing for Android phones
+- your Android device's screen in a VS Code tab, with mouse and keyboard control
 - Flutter file and folder icons for the [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) theme
 
 ## Features
@@ -18,7 +19,7 @@ Click **New Flutter Project** in the **Flutter Wise** activity bar container to 
 
 ### 2. Devices
 
-The **Devices** view lists what is connected or running right now: Android phones over USB or Wi-Fi, Android emulators and iOS simulators. It updates by itself. Hover over a row to disconnect a Wi-Fi phone or stop an emulator.
+The **Devices** view lists what is connected or running right now: Android phones over USB or Wi-Fi, Android emulators and iOS simulators. It updates by itself. Hover over a row to mirror its screen, disconnect a Wi-Fi phone or stop an emulator.
 
 Click **Add Device** to open a full page where you can:
 
@@ -30,7 +31,7 @@ A paired phone reconnects when it is back on the network with Wireless debugging
 
 #### One-tap reconnect
 
-Android often turns Wireless debugging off. To avoid going back to its settings, click **Install Helper** next to a connected phone on the Add Device page. This installs [Flutter Wise Helper](phone-helper/README.md), a small Android app. From then on:
+Android often turns Wireless debugging off. To avoid going back to its settings, click **Install Helper** next to a connected phone on the Add Device page. This installs [Flutter Wise for Android](phone-helper/README.md), a small helper app. From then on:
 
 - Tap **Connect** in the app, or its Quick Settings tile, to reconnect without pairing again.
 - Wireless debugging turns off when you disconnect the phone in VS Code, or after 8 hours. You can change the time in the app.
@@ -38,7 +39,18 @@ Android often turns Wireless debugging off. To avoid going back to its settings,
 
 A phone set up this way over a USB cable doesn't need the pairing QR code at all.
 
-### 3. Icons for vscode-icons
+### 3. Screen mirroring
+
+Hover over an Android phone or emulator in the **Devices** view and click **Mirror Screen** to open it in a tab. Nothing is installed on the device.
+
+- **Control it** by clicking, dragging, scrolling and typing. Copy and paste with the usual shortcuts.
+- **Use the buttons** for Back, Home, Recent Apps, volume, power and Rotate. Closing the tab puts the rotation setting back.
+- **Take a screenshot** at full size. It includes the device frame that is showing.
+- **Change the frame.** Flutter Wise picks one that matches the device, or a plain one that fits any device. Choose **No frame** to hide it.
+
+There is no sound. Apps can stop their screens from being shown, so banking apps and some password screens are black. To add a frame, add its measurements to `src/mirror/frames.ts`.
+
+### 4. Icons for vscode-icons
 
 Flutter Wise adds its icons to the [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) theme instead of shipping its own. With vscode-icons installed, turn on **Flutter icons** in the **Settings** view of the **Flutter Wise** activity bar container. All other files keep their vscode-icons icon.
 
@@ -54,6 +66,7 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 - `Flutter Wise: New Flutter Project`
 - `Flutter Wise: Add Device`
 - `Flutter Wise: Refresh Devices`
+- `Flutter Wise: Mirror Screen`
 - `Flutter Wise: Add Icons to vscode-icons`
 - `Flutter Wise: Remove Icons from vscode-icons`
 
@@ -90,5 +103,7 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 ## License
 
 MIT (see `LICENSE`).
+
+Screen mirroring uses the server from [scrcpy](https://github.com/Genymobile/scrcpy), Copyright (C) 2018 Genymobile, Copyright (C) 2018-2026 Romain Vimont, Apache License 2.0 (see `assets/scrcpy/LICENSE`).
 
 QR codes are made with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), Copyright (c) 2009 Kazuhiko Arase, MIT.

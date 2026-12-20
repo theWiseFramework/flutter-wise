@@ -1,4 +1,4 @@
-# Flutter Wise Helper
+# Flutter Wise for Android
 
 An Android app that turns Wireless debugging on and off, so that a phone can reconnect to VS Code with one tap. The Flutter Wise extension installs it from its **Add Device** page.
 
@@ -13,7 +13,7 @@ It can't replace the first connection. Android only accepts a new computer throu
 Changing that setting needs `WRITE_SECURE_SETTINGS`, which only adb can grant. The extension does this after installing:
 
 ```bash
-adb shell pm grant com.wiseframework.flutterhelper android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.lewiseman.flutter_wise android.permission.WRITE_SECURE_SETTINGS
 ```
 
 The app needs Android 11 or newer.

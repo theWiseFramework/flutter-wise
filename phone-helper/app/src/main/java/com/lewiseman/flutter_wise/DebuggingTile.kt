@@ -1,4 +1,4 @@
-package com.wiseframework.flutterhelper
+package com.lewiseman.flutter_wise
 
 import android.app.PendingIntent
 import android.content.Intent

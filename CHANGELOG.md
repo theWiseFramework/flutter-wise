@@ -24,5 +24,6 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Added
 
-- Flutter Wise Helper, an optional Android app that reconnects a phone with one tap and keeps Wireless debugging off the rest of the time.
+- Mirror Screen shows an Android phone or emulator in a tab, with mouse and keyboard control, device frames and framed screenshots.
+- Flutter Wise for Android, an optional helper app that reconnects a phone with one tap and keeps Wireless debugging off the rest of the time.
 - Initial release

@@ -1,4 +1,4 @@
-package com.wiseframework.flutterhelper
+package com.lewiseman.flutter_wise
 
 import android.content.Intent
 import android.os.Bundle
@@ -25,7 +25,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (savedInstanceState == null) handle(intent)
         lifecycleScope.launch {
-            debugging.observe().collect { on -> state = state.copy(on = on) }
+            debugging.observe().collect { on ->
+                // What was said about the last change no longer applies.
+                val message = if (on == state.on) state.message else null
+                state = state.copy(on = on, turnsOffAt = debugging.turnsOffAt, message = message)
+            }
         }
         setContent {
             HelperScreen(
@@ -39,7 +43,7 @@ class MainActivity : ComponentActivity() {
                 onDismiss = { state = state.copy(confirm = null) },
                 onAutoOff = { hours ->
                     debugging.autoOffHours = hours
-                    state = state.copy(autoOffHours = hours)
+                    state = state.copy(autoOffHours = hours, turnsOffAt = debugging.turnsOffAt)
                 },
             )
         }
@@ -47,7 +51,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        state = state.copy(allowed = debugging.isAllowed, autoOffHours = debugging.autoOffHours)
+        state = state.copy(
+            allowed = debugging.isAllowed,
+            autoOffHours = debugging.autoOffHours,
+            turnsOffAt = debugging.turnsOffAt,
+        )
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -68,8 +76,7 @@ class MainActivity : ComponentActivity() {
             state = state.copy(message = null)
         } else {
             run("Turning on…") {
-                turnOn()?.let { return@run it }
-                Message("Ready. Your computer connects by itself while VS Code shows its devices.")
+                turnOn()
             }
         }
     }
@@ -108,7 +115,7 @@ class MainActivity : ComponentActivity() {
         else -> null
     }
 
-    private fun run(progress: String, action: suspend () -> Message) {
+    private fun run(progress: String, action: suspend () -> Message?) {
         if (connecting?.isActive == true) return
         connecting = lifecycleScope.launch {
             state = state.copy(busy = progress, message = null)

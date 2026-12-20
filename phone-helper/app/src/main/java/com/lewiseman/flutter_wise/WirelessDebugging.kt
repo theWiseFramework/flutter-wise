@@ -1,4 +1,4 @@
-package com.wiseframework.flutterhelper
+package com.lewiseman.flutter_wise
 
 import android.Manifest
 import android.app.AlarmManager
@@ -54,6 +54,16 @@ class WirelessDebugging(context: Context) {
             if (isOn) scheduleAutoOff()
         }
 
+    /** When it turns off by itself, in milliseconds since 1970. Null if it won't. */
+    val turnsOffAt: Long?
+        get() = preferences.getLong(TURNS_OFF_AT, 0).takeIf {
+            // Restarting the phone clears the alarm.
+            it > System.currentTimeMillis() && preferences.getInt(BOOT, -1) == bootCount
+        }
+
+    private val bootCount: Int
+        get() = Settings.Global.getInt(resolver, Settings.Global.BOOT_COUNT, 0)
+
     /** Emits the state now and on every change, whoever makes it. */
     fun observe(): Flow<Boolean> = callbackFlow {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -71,8 +81,8 @@ class WirelessDebugging(context: Context) {
      * value back to 0 and asks the user, then sets it to 1 if they allow it.
      */
     fun requestOn() {
-        Settings.Global.putInt(resolver, SETTING, 1)
         scheduleAutoOff()
+        Settings.Global.putInt(resolver, SETTING, 1)
     }
 
     /** Returns false if the user didn't allow it in time. */
@@ -82,8 +92,8 @@ class WirelessDebugging(context: Context) {
     }
 
     fun turnOff() {
+        cancelAutoOff()
         Settings.Global.putInt(resolver, SETTING, 0)
-        alarms.cancel(autoOffIntent)
     }
 
     private val alarms = this.context.getSystemService(AlarmManager::class.java)
@@ -96,23 +106,35 @@ class WirelessDebugging(context: Context) {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
+    private fun cancelAutoOff() {
+        alarms.cancel(autoOffIntent)
+        preferences.edit { remove(TURNS_OFF_AT) }
+    }
+
     private fun scheduleAutoOff() {
         if (autoOffHours == 0) {
-            alarms.cancel(autoOffIntent)
+            cancelAutoOff()
             return
         }
+        val delay = autoOffHours * 3_600_000L
         // Inexact, which needs no permission. A few minutes either way is fine.
         alarms.setAndAllowWhileIdle(
             AlarmManager.ELAPSED_REALTIME_WAKEUP,
-            SystemClock.elapsedRealtime() + autoOffHours * 3_600_000L,
+            SystemClock.elapsedRealtime() + delay,
             autoOffIntent,
         )
+        preferences.edit {
+            putLong(TURNS_OFF_AT, System.currentTimeMillis() + delay)
+            putInt(BOOT, bootCount)
+        }
     }
 
     private companion object {
         /** Settings.Global.ADB_WIFI_ENABLED, which isn't in the public SDK. */
         const val SETTING = "adb_wifi_enabled"
         const val AUTO_OFF = "autoOffHours"
+        const val TURNS_OFF_AT = "turnsOffAt"
+        const val BOOT = "turnsOffAtBoot"
         const val PROMPT_TIMEOUT_MS = 60_000L
     }
 }

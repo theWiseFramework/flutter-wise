@@ -72,9 +72,7 @@ export class DevicesTree implements vscode.TreeDataProvider<Row> {
         item.iconPath = new vscode.ThemeIcon("loading~spin");
     }
     // Matched by the inline buttons in package.json.
-    if (kind === "wifi" || (kind !== "usb" && state === "ready")) {
-      item.contextValue = kind;
-    }
+    item.contextValue = state === "ready" ? `${kind}-ready` : kind;
     return item;
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "flutter-wise",
   "displayName": "Flutter Wise",
-  "description": "Create Flutter projects, pair Android phones over Wi-Fi and start emulators from VS Code, with Flutter icons for vscode-icons",
+  "description": "Create Flutter projects, pair Android phones over Wi-Fi and mirror their screens and start emulators from VS Code, with Flutter icons for vscode-icons",
   "version": "0.0.5",
   "publisher": "wiseframework",
   "icon": "assets/product/logo.png",
@@ -47,6 +47,11 @@
         "icon": "$(refresh)"
       },
       {
+        "command": "flutterWise.devices.mirror",
+        "title": "Flutter Wise: Mirror Screen",
+        "icon": "$(screen-full)"
+      },
+      {
         "command": "flutterWise.devices.disconnect",
         "title": "Disconnect",
         "icon": "$(debug-disconnect)"
@@ -90,14 +95,19 @@
       ],
       "view/item/context": [
         {
+          "command": "flutterWise.devices.mirror",
+          "when": "view == flutterWiseDevicesView && viewItem =~ /^(usb|wifi|emulator)-ready$/",
+          "group": "inline@1"
+        },
+        {
           "command": "flutterWise.devices.disconnect",
-          "when": "view == flutterWiseDevicesView && viewItem == wifi",
-          "group": "inline"
+          "when": "view == flutterWiseDevicesView && viewItem =~ /^wifi/",
+          "group": "inline@2"
         },
         {
           "command": "flutterWise.devices.stop",
-          "when": "view == flutterWiseDevicesView && viewItem =~ /^(emulator|simulator)$/",
-          "group": "inline"
+          "when": "view == flutterWiseDevicesView && viewItem =~ /^(emulator|simulator)-ready$/",
+          "group": "inline@2"
         }
       ]
     },

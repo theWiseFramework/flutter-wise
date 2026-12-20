@@ -1,5 +1,6 @@
 import * as path from "node:path";
 import * as vscode from "vscode";
+import { registerMirror } from "../mirror";
 import { ConnectCode } from "./connectCode";
 import { HelperApp } from "./helperApp";
 import { PhonePairing } from "./pairing";
@@ -31,6 +32,7 @@ export function registerDevices(
     code,
     ...new DevicesTree(devices).register(),
     devices,
+    ...registerMirror(context, devices),
     vscode.commands.registerCommand(CMD_ADD_DEVICE, () => panel.show()),
     vscode.commands.registerCommand("flutterWise.devices.refresh", () =>
       devices.refresh(),
