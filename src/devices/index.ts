@@ -1,4 +1,7 @@
+import * as path from "node:path";
 import * as vscode from "vscode";
+import { ConnectCode } from "./connectCode";
+import { HelperApp } from "./helperApp";
 import { PhonePairing } from "./pairing";
 import { AddDevicePanel } from "./panel";
 import { DeviceService } from "./service";
@@ -11,13 +14,21 @@ export function registerDevices(
   const devices = new DeviceService(
     context.globalState,
     context.logUri.fsPath,
+    new HelperApp(path.join(context.extensionPath, "dist", "helper")),
   );
   const pairing = new PhonePairing(devices);
-  const panel = new AddDevicePanel(context.extensionUri, devices, pairing);
+  const code = new ConnectCode(devices);
+  const panel = new AddDevicePanel(
+    context.extensionUri,
+    devices,
+    pairing,
+    code,
+  );
 
   return [
     panel,
     pairing,
+    code,
     ...new DevicesTree(devices).register(),
     devices,
     vscode.commands.registerCommand(CMD_ADD_DEVICE, () => panel.show()),

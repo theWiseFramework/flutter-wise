@@ -4,6 +4,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import { resolveAdbPath, resolveEmulatorPath } from "../core/androidSdk";
 import { execCmd, type ExecResult } from "../core/exec";
+import type { HelperApp, HelperStatus } from "./helperApp";
 import {
   CONNECT_SERVICE,
   createTrackReader,
@@ -21,6 +22,8 @@ import type { ActiveDevice, DevicesSnapshot, VirtualDevice } from "./types";
 
 const POLL_MS = 5_000;
 const COMMAND_TIMEOUT_MS = 20_000;
+/** The phone can be asking the user to allow it. */
+const INSTALL_TIMEOUT_MS = 120_000;
 const EMULATOR_START_TIMEOUT_MS = 180_000;
 const PHONES_KEY = "flutterWise.pairedPhones";
 const NO_ADB =
@@ -63,6 +66,11 @@ export class DeviceService implements vscode.Disposable {
   private readonly disconnected = new Set<string>();
   private readonly triedEndpoints = new Set<string>();
 
+  /** The ID of each phone that was connected by address instead of by name. */
+  private readonly idByAddress = new Map<string, string>();
+  private readonly helperBySerial = new Map<string, HelperStatus | undefined>();
+  private readonly installing = new Set<string>();
+
   private readonly watchers = new Set<"sidebar" | "page">();
   private timer?: NodeJS.Timeout;
   private currentPoll?: Promise<void>;
@@ -72,6 +80,7 @@ export class DeviceService implements vscode.Disposable {
   constructor(
     private readonly memento: vscode.Memento,
     private readonly logFolder: string,
+    private readonly helper: HelperApp,
   ) {}
 
   dispose(): void {
@@ -114,21 +123,27 @@ export class DeviceService implements vscode.Disposable {
       }),
     ];
 
-    const connected = new Set(this.adbDevices.map((d) => phoneIdOf(d.serial)));
-    const phones = this.pairedPhones();
+    const connected = new Set(this.adbDevices.map((d) => this.phoneOf(d.serial)));
     const nearbyIds = new Set(
       this.connectServices().map((s) => phoneIdOf(s.instance)),
     );
 
     return {
       active,
-      nearby: [...nearbyIds]
-        .filter((id) => id in phones && !connected.has(id))
-        .map((id) => ({
-          id,
-          name: phones[id],
-          connecting: this.connecting.has(id),
-        })),
+      helperPhones: active.flatMap(({ id, name, kind, state }) => {
+        const helper = this.installing.has(id)
+          ? "installing"
+          : this.helperBySerial.get(id);
+        return helper && state === "ready" && (kind === "usb" || kind === "wifi")
+          ? [{ id, name, helper }]
+          : [];
+      }),
+      nearby: [...nearbyIds].flatMap((id) => {
+        const name = this.savedName(id);
+        return name && !connected.has(id)
+          ? [{ id, name, connecting: this.connecting.has(id) }]
+          : [];
+      }),
       emulators: this.avds.map((avd) => this.virtualEmulator(avd)),
       simulators: IS_MAC
         ? this.simulators.map((simulator) => ({
@@ -182,8 +197,8 @@ export class DeviceService implements vscode.Disposable {
     const device = this.adbDevices.find(
       (d) =>
         d.state === "device" &&
-        d.serial.includes(CONNECT_SERVICE) &&
-        phoneIdOf(d.serial) === id,
+        isWifi(d.serial) &&
+        this.phoneOf(d.serial) === id,
     );
     return device && (device.model ?? "Android phone");
   }
@@ -220,13 +235,99 @@ export class DeviceService implements vscode.Disposable {
     }
   }
 
+  /** Connects to an address the helper app sent. Returns the reason if it fails. */
+  async connectAddress(
+    id: string,
+    name: string,
+    endpoint: string,
+  ): Promise<string | undefined> {
+    this.disconnected.delete(id);
+    if (this.connectedPhone(id)) {
+      return undefined;
+    }
+    this.rememberPhone(id, name);
+
+    // Its name is the better way if it leads to the same address: adb can then
+    // reconnect to it, and won't list it twice. Any other address it announces
+    // may be unreachable, while this one just worked for the app.
+    const services = await this.listServices();
+    if (
+      services.some(
+        (s) => phoneIdOf(s.instance) === id && s.endpoint === endpoint,
+      ) &&
+      !(await this.connectPhone(id, services))
+    ) {
+      return undefined;
+    }
+
+    this.idByAddress.set(endpoint, id);
+    const result = await this.runAdb(["connect", endpoint]);
+    if (isConnected(result.stdout)) {
+      return undefined;
+    }
+    this.idByAddress.delete(endpoint);
+    return /authenticate/i.test(result.stdout)
+      ? "This phone isn't paired with this computer yet. Pair it with the QR code first."
+      : outputOf(result) || "adb couldn't connect.";
+  }
+
   async disconnectPhone(serial: string): Promise<void> {
+    const id = this.phoneOf(serial);
     // First, so that a poll can't reconnect it in between.
-    this.disconnected.add(phoneIdOf(serial));
-    const result = await this.runAdb(["disconnect", serial]);
-    if (result.code !== 0) {
-      this.disconnected.delete(phoneIdOf(serial));
-      this.showError("Couldn't disconnect the phone", outputOf(result));
+    this.disconnected.add(id);
+    const helper = this.helperBySerial.get(serial);
+    if (helper === "installed" || helper === "outdated") {
+      // The helper app can turn it back on, so don't leave it on. This cuts the
+      // connection it runs over, so its own result means nothing.
+      await this.runAdb(
+        ["-s", serial, "shell", "settings", "put", "global", "adb_wifi_enabled", "0"],
+        5_000,
+      );
+    }
+    // adb can be connected to it by name and by address at once.
+    const serials = this.adbDevices
+      .map((d) => d.serial)
+      .filter((other) => isWifi(other) && this.phoneOf(other) === id);
+    for (const each of new Set([serial, ...serials])) {
+      const result = await this.runAdb(["disconnect", each]);
+      // It can be gone already, after the step above.
+      if (result.code !== 0 && !/no such device/i.test(outputOf(result))) {
+        this.disconnected.delete(id);
+        this.showError("Couldn't disconnect the phone", outputOf(result));
+      }
+    }
+  }
+
+  async installHelper(serial: string): Promise<void> {
+    if (this.installing.has(serial)) {
+      return;
+    }
+    this.installing.add(serial);
+    this.emit();
+    const problem = await this.helper.install((...args) =>
+      this.runAdb(["-s", serial, ...args], INSTALL_TIMEOUT_MS),
+    );
+    if (!problem && !isWifi(serial)) {
+      // A phone this computer may use by cable is trusted over Wi-Fi too, so it
+      // never needs pairing. Its Wi-Fi ID starts with its serial.
+      const { model } = this.adbDevices.find((d) => d.serial === serial) ?? {};
+      this.rememberPhone(`adb-${serial}`, model);
+    }
+    await this.checkHelper(serial);
+    this.installing.delete(serial);
+    this.emit();
+    if (problem) {
+      this.showError("Couldn't set up the helper app", problem);
+    }
+  }
+
+  private async checkHelper(serial: string): Promise<void> {
+    const status = await this.helper.status((...args) =>
+      this.runAdb(["-s", serial, ...args]),
+    );
+    if (this.adbDevices.some((d) => d.serial === serial)) {
+      this.helperBySerial.set(serial, status);
+      this.emit();
     }
   }
 
@@ -350,7 +451,15 @@ export class DeviceService implements vscode.Disposable {
   // --- State ----------------------------------------------------------------
 
   private activeAndroid(): ActiveDevice[] {
-    const devices = this.adbDevices.map<ActiveDevice>((device) => {
+    const names = new Set(
+      this.adbDevices
+        .filter((d) => d.serial.includes(CONNECT_SERVICE))
+        .map((d) => phoneIdOf(d.serial)),
+    );
+    const devices = this.adbDevices
+      // Connected both by name and by address: one phone, so one row.
+      .filter((d) => !names.has(this.idByAddress.get(d.serial) ?? ""))
+      .map<ActiveDevice>((device) => {
       const { serial, model } = device;
       if (serial.startsWith("emulator-")) {
         return {
@@ -360,8 +469,8 @@ export class DeviceService implements vscode.Disposable {
           state: this.emulatorState(device),
         };
       }
-      const wifi = serial.includes(CONNECT_SERVICE) || /:\d+$/.test(serial);
-      const saved = this.pairedPhones()[phoneIdOf(serial)];
+      const wifi = isWifi(serial);
+      const saved = this.savedName(this.phoneOf(serial));
       const advice = adviceFor(device.state, wifi);
       return {
         kind: wifi ? "wifi" : "usb",
@@ -426,6 +535,17 @@ export class DeviceService implements vscode.Disposable {
     return this.services.filter((s) => s.type === CONNECT_SERVICE);
   }
 
+  private phoneOf(serial: string): string {
+    return this.idByAddress.get(serial) ?? phoneIdOf(serial);
+  }
+
+  /** Undefined for phones that were never paired or set up here. */
+  private savedName(id: string): string | undefined {
+    const phones = this.pairedPhones();
+    // Saved without the last part when the phone was set up by cable.
+    return phones[id] ?? phones[id.replace(/-[^-]+$/, "")];
+  }
+
   private pairedPhones(): Record<string, string> {
     return this.memento.get<Record<string, string>>(PHONES_KEY, {});
   }
@@ -449,9 +569,12 @@ export class DeviceService implements vscode.Disposable {
 
   // --- Updates --------------------------------------------------------------
 
-  private runAdb(args: string[]): Promise<ExecResult> {
+  private runAdb(
+    args: string[],
+    timeoutMs = COMMAND_TIMEOUT_MS,
+  ): Promise<ExecResult> {
     return this.adb
-      ? execCmd(this.adb, args, undefined, COMMAND_TIMEOUT_MS)
+      ? execCmd(this.adb, args, undefined, timeoutMs)
       : Promise.resolve({ stdout: "", stderr: NO_ADB, code: 1 });
   }
 
@@ -482,17 +605,26 @@ export class DeviceService implements vscode.Disposable {
       await this.updateAvdNames(this.adbDevices);
     }
     this.services = await this.listServices();
+    // Once Wireless debugging has been off, turning it on again means the user
+    // wants the phone back.
+    const announced = new Set(
+      this.connectServices().map((s) => phoneIdOf(s.instance)),
+    );
+    for (const id of this.disconnected) {
+      if (!announced.has(id)) {
+        this.disconnected.delete(id);
+      }
+    }
     this.reconnectPhones();
   }
 
   /** adb usually does this by itself, so each address is only tried once. */
   private reconnectPhones(): void {
-    const phones = this.pairedPhones();
-    const present = new Set(this.adbDevices.map((d) => phoneIdOf(d.serial)));
+    const present = new Set(this.adbDevices.map((d) => this.phoneOf(d.serial)));
     for (const { instance, endpoint } of this.connectServices()) {
       const id = phoneIdOf(instance);
       if (
-        id in phones &&
+        this.savedName(id) &&
         !present.has(id) &&
         !this.disconnected.has(id) &&
         !this.connecting.has(id) &&
@@ -563,12 +695,26 @@ export class DeviceService implements vscode.Disposable {
         this.stopping.delete(serial);
       }
     }
+    for (const known of [this.helperBySerial, this.idByAddress]) {
+      for (const serial of known.keys()) {
+        if (previous.has(serial) && !serials.has(serial)) {
+          known.delete(serial);
+        }
+      }
+    }
     for (const device of devices) {
       if (!previous.has(device.serial)) {
-        this.disconnected.delete(phoneIdOf(device.serial));
+        this.disconnected.delete(this.phoneOf(device.serial));
       }
       if (device.state !== "device") {
         continue;
+      }
+      if (
+        !device.serial.startsWith("emulator-") &&
+        !this.helperBySerial.has(device.serial)
+      ) {
+        this.helperBySerial.set(device.serial, undefined);
+        void this.checkHelper(device.serial);
       }
       this.starting.delete(this.avdBySerial.get(device.serial) ?? "");
       if (device.serial.includes(CONNECT_SERVICE)) {
@@ -640,6 +786,10 @@ export class DeviceService implements vscode.Disposable {
     this.simulators = parseSimulators(result.stdout);
     this.simulatorProblem = undefined;
   }
+}
+
+function isWifi(serial: string): boolean {
+  return serial.includes(CONNECT_SERVICE) || /:\d+$/.test(serial);
 }
 
 /** Xcode 27 replaced Simulator.app with DeviceHub.app, in another folder. */

@@ -28,6 +28,16 @@ Click **Add Device** to open a full page where you can:
 
 A paired phone reconnects when it is back on the network with Wireless debugging on, while the Devices view or the Add Device page is visible. Phones connected by USB cable need no setup beyond USB debugging.
 
+#### One-tap reconnect
+
+Android often turns Wireless debugging off. To avoid going back to its settings, click **Install Helper** next to a connected phone on the Add Device page. This installs [Flutter Wise Helper](phone-helper/README.md), a small Android app. From then on:
+
+- Tap **Connect** in the app, or its Quick Settings tile, to reconnect without pairing again.
+- Wireless debugging turns off when you disconnect the phone in VS Code, or after 8 hours. You can change the time in the app.
+- If the network stops devices from finding each other, click **Show a connect code** and scan it with the app.
+
+A phone set up this way over a USB cable doesn't need the pairing QR code at all.
+
 ### 3. Icons for vscode-icons
 
 Flutter Wise adds its icons to the [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) theme instead of shipping its own. With vscode-icons installed, turn on **Flutter icons** in the **Settings** view of the **Flutter Wise** activity bar container. All other files keep their vscode-icons icon.

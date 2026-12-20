@@ -58,6 +58,12 @@ h2 + .hint {
   margin-top: 0;
 }
 
+.hint + .list,
+.list + .pair,
+.hint + .pair {
+  margin-top: 12px;
+}
+
 .problem {
   margin: 0;
   padding: 10px 12px;
@@ -200,6 +206,19 @@ button.secondary {
 
 button.secondary:hover {
   background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button.link {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vscode-textLink-foreground);
+}
+
+button.link:hover {
+  background: none;
+  text-decoration: underline;
 }
 
 button:disabled {

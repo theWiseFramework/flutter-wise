@@ -54,6 +54,23 @@ export function getAddDeviceHtml(assets: Assets): string {
       <p class="hint">Using a cable? Turn on USB debugging and plug the phone in. It appears in the sidebar by itself.</p>
     </section>
 
+    <section aria-labelledby="helper-title">
+      <h2 id="helper-title">Reconnect with one tap</h2>
+      <p class="hint">Install the helper app on a connected phone. After that, tap <b>Connect</b> in the app or its Quick Settings tile, and the phone reconnects without pairing again. Wireless debugging stays off when you aren't using it.</p>
+      <p id="helper-note" class="hint" hidden></p>
+      <ul id="helper-list" class="list"></ul>
+      <div id="code" class="pair" hidden>
+        <div id="code-qr" class="qr" role="img" aria-label="Connect code"></div>
+        <div>
+          <p id="code-steps">In the helper app on your phone, tap <b>Scan Code in VS Code</b> and scan this code. If your computer asks, allow VS Code to accept incoming connections.</p>
+          <p id="code-status" class="status" role="status"></p>
+          <button id="new-code" class="secondary" type="button" hidden>Show a New Code</button>
+          <button id="hide-code" class="secondary" type="button">Close</button>
+        </div>
+      </div>
+      <p id="code-offer" class="hint">Phone has the app but doesn't connect by itself? <button id="show-code" class="link" type="button">Show a connect code</button></p>
+    </section>
+
     <section id="nearby" aria-labelledby="nearby-title" hidden>
       <h2 id="nearby-title">Paired phones nearby</h2>
       <ul id="nearby-list" class="list"></ul>

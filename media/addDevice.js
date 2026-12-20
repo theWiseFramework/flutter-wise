@@ -70,8 +70,31 @@
     }));
   }
 
+  const HELPER = {
+    missing: { label: "Install Helper" },
+    outdated: { label: "Update Helper" },
+    installing: { label: "Installing…", busy: true },
+    installed: { label: "Installed", busy: true, on: true },
+  };
+
   function renderDevices(devices) {
     setText("adb-problem", devices.adbProblem);
+
+    setText(
+      "helper-note",
+      devices.helperPhones.length === 0
+        ? "No phone is connected. Pair one above or plug one in first."
+        : "",
+    );
+    renderList(
+      "helper-list",
+      devices.helperPhones.map(({ id, name, helper }) => ({
+        id,
+        name,
+        action: "installHelper",
+        ...HELPER[helper],
+      })),
+    );
 
     $("nearby").hidden = devices.nearby.length === 0;
     renderList(
@@ -123,6 +146,30 @@
     );
   }
 
+  function renderCode(code) {
+    $("code").hidden = !code;
+    $("code-offer").hidden = Boolean(code);
+    // Two codes on screen would make it easy to scan the wrong one.
+    $("phone").hidden = Boolean(code);
+    if (!code) {
+      return;
+    }
+    const { step, text, qr } = code;
+    $("code-qr").hidden = !qr;
+    $("code-steps").hidden = !qr;
+    $("code-qr").innerHTML = qr ?? "";
+    $("code-status").className = `status ${step}`;
+    $("code-status").textContent = text;
+    $("new-code").hidden = step !== "error";
+  }
+
+  for (const [id, type] of [
+    ["show-code", "showCode"],
+    ["new-code", "showCode"],
+    ["hide-code", "hideCode"],
+  ]) {
+    $(id).addEventListener("click", () => vscode.postMessage({ type }));
+  }
   $("pair-again").addEventListener("click", () => {
     vscode.postMessage({ type: "pairAgain" });
   });
@@ -132,6 +179,8 @@
       renderDevices(data.devices);
     } else if (data.type === "pairing") {
       renderPairing(data.pairing);
+    } else if (data.type === "code") {
+      renderCode(data.code);
     }
   });
   vscode.postMessage({ type: "ready" });

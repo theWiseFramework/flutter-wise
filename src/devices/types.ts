@@ -19,8 +19,17 @@ export type VirtualDevice = {
 /** A phone that was paired before and is on the network, but isn't connected. */
 export type NearbyPhone = { id: string; name: string; connecting: boolean };
 
+/** A connected phone, and whether it has the helper app. */
+export type HelperPhone = {
+  id: string;
+  name: string;
+  helper: "missing" | "outdated" | "installed" | "installing";
+};
+
 export type DevicesSnapshot = {
   active: ActiveDevice[];
+  /** Leaves out phones that haven't been checked yet. */
+  helperPhones: HelperPhone[];
   nearby: NearbyPhone[];
   emulators: VirtualDevice[];
   /** Undefined where simulators can't exist, so the section is hidden. */
@@ -39,7 +48,8 @@ export type PairingState = {
 
 export type AddDeviceMessage =
   | { type: "ready" }
-  | { type: "pairAgain" }
+  | { type: "pairAgain" | "showCode" | "hideCode" }
+  | { type: "installHelper"; id: string }
   | { type: "connect"; id: string }
   | { type: "startEmulator" | "stopEmulator"; id: string }
   | { type: "startSimulator" | "stopSimulator"; id: string };

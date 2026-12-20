@@ -1,5 +1,3 @@
-import { randomBytes } from "node:crypto";
-import qrcode from "qrcode-generator";
 import * as vscode from "vscode";
 import {
   CONNECT_SERVICE,
@@ -7,6 +5,7 @@ import {
   parsePairResult,
   phoneIdOf,
 } from "./parsers";
+import { qrSvg, randomText } from "./qr";
 import type { DeviceService } from "./service";
 import type { PairingState } from "./types";
 
@@ -54,13 +53,10 @@ export class PhonePairing implements vscode.Disposable {
     // Android requires the "studio-" prefix.
     this.serviceName = `studio-${randomText(8)}`;
     this.password = randomText(12);
-    const qr = qrcode(0, "M");
-    qr.addData(`WIFI:T:ADB;S:${this.serviceName};P:${this.password};;`);
-    qr.make();
     this.update({
       step: "waiting",
       text: WAITING,
-      qr: qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true }),
+      qr: qrSvg(`WIFI:T:ADB;S:${this.serviceName};P:${this.password};;`),
     });
     void this.run();
   }
@@ -179,10 +175,4 @@ export class PhonePairing implements vscode.Disposable {
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function randomText(length: number): string {
-  // 32 characters, so that every byte maps evenly.
-  const alphabet = "abcdefghijkmnpqrstuvwxyz23456789";
-  return Array.from(randomBytes(length), (b) => alphabet[b % 32]).join("");
 }
