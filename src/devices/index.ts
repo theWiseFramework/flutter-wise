@@ -6,12 +6,14 @@ import { HelperApp } from "./helperApp";
 import { PhonePairing } from "./pairing";
 import { AddDevicePanel } from "./panel";
 import { DeviceService } from "./service";
-import { CMD_ADD_DEVICE, DevicesTree } from "./sidebar";
 import type { ActiveDevice } from "./types";
 
-export function registerDevices(
-  context: vscode.ExtensionContext,
-): vscode.Disposable[] {
+export const CMD_ADD_DEVICE = "flutterWise.devices.add";
+
+export function registerDevices(context: vscode.ExtensionContext): {
+  devices: DeviceService;
+  disposables: vscode.Disposable[];
+} {
   const devices = new DeviceService(
     context.globalState,
     context.logUri.fsPath,
@@ -26,18 +28,17 @@ export function registerDevices(
     code,
   );
 
-  return [
+  const disposables = [
     panel,
     pairing,
     code,
-    ...new DevicesTree(devices).register(),
     devices,
     ...registerMirror(context, devices),
     vscode.commands.registerCommand(CMD_ADD_DEVICE, () => panel.show()),
     vscode.commands.registerCommand("flutterWise.devices.refresh", () =>
       devices.refresh(),
     ),
-    // These two are only offered on rows of the Devices view.
+    // These two are only offered on device rows in the sidebar.
     vscode.commands.registerCommand(
       "flutterWise.devices.disconnect",
       (device: ActiveDevice) => devices.disconnectPhone(device.id),
@@ -50,4 +51,5 @@ export function registerDevices(
           : devices.stopEmulator(device.id),
     ),
   ];
+  return { devices, disposables };
 }

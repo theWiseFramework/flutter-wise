@@ -24,9 +24,7 @@
     "vscode-icons"
   ],
   "activationEvents": [
-    "onView:flutterWiseDevicesView",
-    "onView:flutterWiseSettingsView",
-    "onView:flutterWiseNewProjectView",
+    "onView:flutterWiseView",
     "onStartupFinished"
   ],
   "main": "./dist/extension.js",
@@ -34,7 +32,8 @@
     "commands": [
       {
         "command": "flutterWise.newProject.open",
-        "title": "Flutter Wise: New Flutter Project"
+        "title": "Flutter Wise: New Flutter Project",
+        "icon": "$(add)"
       },
       {
         "command": "flutterWise.devices.add",
@@ -83,31 +82,9 @@
       ],
       "view/title": [
         {
-          "command": "flutterWise.devices.add",
-          "when": "view == flutterWiseDevicesView",
+          "command": "flutterWise.newProject.open",
+          "when": "view == flutterWiseView",
           "group": "navigation@1"
-        },
-        {
-          "command": "flutterWise.devices.refresh",
-          "when": "view == flutterWiseDevicesView",
-          "group": "navigation@2"
-        }
-      ],
-      "view/item/context": [
-        {
-          "command": "flutterWise.devices.mirror",
-          "when": "view == flutterWiseDevicesView && viewItem =~ /^(usb|wifi|emulator)-ready$/",
-          "group": "inline@1"
-        },
-        {
-          "command": "flutterWise.devices.disconnect",
-          "when": "view == flutterWiseDevicesView && viewItem =~ /^wifi/",
-          "group": "inline@2"
-        },
-        {
-          "command": "flutterWise.devices.stop",
-          "when": "view == flutterWiseDevicesView && viewItem =~ /^(emulator|simulator)-ready$/",
-          "group": "inline@2"
         }
       ]
     },
@@ -123,33 +100,12 @@
     "views": {
       "flutterWiseContainer": [
         {
-          "id": "flutterWiseNewProjectView",
-          "name": "New Project",
-          "initialSize": 1
-        },
-        {
-          "id": "flutterWiseDevicesView",
-          "name": "Devices",
-          "initialSize": 4
-        },
-        {
-          "id": "flutterWiseSettingsView",
-          "name": "Settings",
           "type": "webview",
-          "initialSize": 1
+          "id": "flutterWiseView",
+          "name": "Flutter Wise"
         }
       ]
     },
-    "viewsWelcome": [
-      {
-        "view": "flutterWiseNewProjectView",
-        "contents": "[New Flutter Project](command:flutterWise.newProject.open)"
-      },
-      {
-        "view": "flutterWiseDevicesView",
-        "contents": "No active devices.\n[Add Device](command:flutterWise.devices.add)"
-      }
-    ],
     "capabilities": {
       "virtualWorkspaces": true,
       "untrustedWorkspaces": {

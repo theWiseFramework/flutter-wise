@@ -14,8 +14,6 @@ import {
 import { getNewProjectHtml } from "./html";
 
 export const CMD_NEW_PROJECT = "flutterWise.newProject.open";
-const VIEW_ID = "flutterWiseNewProjectView";
-
 type PageMessage =
   | { type: "ready" }
   | { type: "pickFolder"; folder: string }
@@ -233,10 +231,5 @@ export function registerNewProject(
   return [
     panel,
     vscode.commands.registerCommand(CMD_NEW_PROJECT, () => panel.show()),
-    // Always empty, so VS Code shows the button from `viewsWelcome`.
-    vscode.window.registerTreeDataProvider<never>(VIEW_ID, {
-      getChildren: () => [],
-      getTreeItem: (item) => item,
-    }),
   ];
 }
