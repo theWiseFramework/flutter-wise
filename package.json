@@ -1,7 +1,7 @@
 {
   "name": "flutter-wise",
   "displayName": "Flutter Wise",
-  "description": "Create Flutter projects and connect Android devices from VS Code, with a Flutter file icon theme",
+  "description": "Create Flutter projects and connect Android devices from VS Code, with Flutter icons for vscode-icons",
   "version": "0.0.5",
   "publisher": "wiseframework",
   "icon": "assets/product/logo.png",
@@ -20,22 +20,16 @@
     "adb",
     "android",
     "devices",
-    "icon-theme"
+    "vscode-icons"
   ],
   "activationEvents": [
     "onView:flutterWiseDevicesView",
-    "onView:flutterWiseNewProjectView"
+    "onView:flutterWiseSettingsView",
+    "onView:flutterWiseNewProjectView",
+    "onStartupFinished"
   ],
   "main": "./dist/extension.js",
   "contributes": {
-    "iconThemes": [
-      {
-        "id": "flutter-wise-icons",
-        "label": "Flutter Wise Icons",
-        "path": "./themes/flutter-wise-icons.json",
-        "_watch": true
-      }
-    ],
     "commands": [
       {
         "command": "flutterWise.devices.refresh",
@@ -56,6 +50,14 @@
       {
         "command": "flutterWise.devices.connect.pair",
         "title": "Flutter Wise: Connect Device by Pairing Code"
+      },
+      {
+        "command": "flutterWise.icons.apply",
+        "title": "Flutter Wise: Add Icons to vscode-icons"
+      },
+      {
+        "command": "flutterWise.icons.remove",
+        "title": "Flutter Wise: Remove Icons from vscode-icons"
       }
     ],
     "viewsContainers": {
@@ -72,6 +74,11 @@
         {
           "id": "flutterWiseDevicesView",
           "name": "Devices",
+          "type": "webview"
+        },
+        {
+          "id": "flutterWiseSettingsView",
+          "name": "Settings",
           "type": "webview"
         },
         {

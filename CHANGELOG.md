@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+### Changed
+
+- Flutter Wise icons are now added to the vscode-icons theme with a switch in the new Settings view. The standalone `Flutter Wise Icons` theme is gone.
+
 ### Removed
 
 - Workspace setup and undo, including all `flutterWise.*` settings. If you ran Setup Workspace, remove any leftover `flutterWise.*` entries, unwanted `files.exclude` / `search.exclude` patterns and the `workbench.iconTheme` override from `.vscode/settings.json` (or your `.code-workspace` file) by hand.

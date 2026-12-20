@@ -8,7 +8,7 @@ Flutter Wise is a VS Code extension that provides:
 
 - a form for creating new Flutter projects
 - Android device discovery and wireless ADB pairing tools
-- a Flutter-focused file icon theme
+- Flutter file and folder icons for the [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) theme
 
 ## Features
 
@@ -30,9 +30,16 @@ The **Devices** view provides:
 
 The QR flow opens a webview QR panel, waits for mDNS pairing discovery, pairs with `adb pair`, and attempts automatic `adb connect`.
 
-### 3. Icon Theme
+### 3. Icons for vscode-icons
 
-Run `Preferences: File Icon Theme` and choose `Flutter Wise Icons`.
+Flutter Wise adds its icons to the [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) theme instead of shipping its own. With vscode-icons installed, turn on **Flutter icons** in the **Settings** view of the **Flutter Wise** activity bar container. All other files keep their vscode-icons icon.
+
+Turning it on:
+
+- copies the icons into the custom icons folder that vscode-icons uses
+- adds entries to `vsicons.associations.files` and `vsicons.associations.folders` in your user settings; your own entries are kept and take priority
+
+The icons apply to every project, because vscode-icons builds one theme for all of them. Turn the switch off to undo everything. Do this before uninstalling Flutter Wise.
 
 ## Commands
 
@@ -41,12 +48,15 @@ Run `Preferences: File Icon Theme` and choose `Flutter Wise Icons`.
 - `Flutter Wise: Connect Device by IP`
 - `Flutter Wise: Connect Device by QR`
 - `Flutter Wise: Connect Device by Pairing Code`
+- `Flutter Wise: Add Icons to vscode-icons`
+- `Flutter Wise: Remove Icons from vscode-icons`
 
 ## Requirements
 
 - VS Code `1.77.0` or newer
 - Flutter SDK for creating projects
 - Android platform-tools (`adb`) installed for device features
+- vscode-icons for the icons
 
 `adb` is resolved from:
 

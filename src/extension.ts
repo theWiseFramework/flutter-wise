@@ -1,8 +1,10 @@
 import * as vscode from "vscode";
+import { registerIcons } from "./icons/vscodeIcons";
 import { registerDevicesCommands } from "./sidebar/devices/commands";
 import { FlutterWiseDevicesController } from "./sidebar/devices/controller";
 import { FlutterWiseDevicesWebviewProvider } from "./sidebar/devices/webviewProvider";
 import { FlutterWiseNewProjectWebviewProvider } from "./sidebar/newProject/webviewProvider";
+import { FlutterWiseSettingsWebviewProvider } from "./sidebar/settings/webviewProvider";
 
 export function activate(context: vscode.ExtensionContext) {
   const devicesController = new FlutterWiseDevicesController();
@@ -25,6 +27,18 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.window.registerWebviewViewProvider(
       "flutterWiseNewProjectView",
       newProjectWebviewProvider,
+    ),
+  );
+
+  // Each entry is one switch in the Settings view.
+  const settingsWebviewProvider = new FlutterWiseSettingsWebviewProvider([
+    registerIcons(context),
+  ]);
+  context.subscriptions.push(
+    settingsWebviewProvider,
+    vscode.window.registerWebviewViewProvider(
+      "flutterWiseSettingsView",
+      settingsWebviewProvider,
     ),
   );
 }
