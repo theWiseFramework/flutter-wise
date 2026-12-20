@@ -7,7 +7,7 @@
 Flutter Wise is a VS Code extension that provides:
 
 - a form for creating new Flutter projects
-- Android device discovery and wireless ADB pairing tools
+- a live list of your phones, emulators and simulators, with cable-free pairing for Android phones
 - Flutter file and folder icons for the [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons) theme
 
 ## Features
@@ -16,19 +16,17 @@ Flutter Wise is a VS Code extension that provides:
 
 Click **New Flutter Project** in the **Flutter Wise** activity bar container to open a full-page form that runs `flutter create` for you. It shows the exact command as you fill it in. You can set the parent folder, folder name, project name, description, app ID, target platforms, template and extra arguments. The new project opens in a new window.
 
-### 2. Devices (ADB)
+### 2. Devices
 
-The **Devices** view provides:
+The **Devices** view lists what is connected or running right now: Android phones over USB or Wi-Fi, Android emulators and iOS simulators. It updates by itself. Hover over a row to disconnect a Wi-Fi phone or stop an emulator.
 
-- ADB status checks
-- connected device list
-- connection actions:
-  - Connect by IP
-  - Connect by pairing code
-  - Connect by QR (Wireless Debugging flow)
-  - Refresh
+Click **Add Device** to open a full page where you can:
 
-The QR flow opens a webview QR panel, waits for mDNS pairing discovery, pairs with `adb pair`, and attempts automatic `adb connect`.
+- **Pair a phone over Wi-Fi.** On the phone, open **Developer options → Wireless debugging → Pair device with QR code** and scan the code. No cable, IP address or pairing code is needed. This needs Android 11 or newer, with the phone and computer on the same network.
+- **Start an Android emulator** that you created in Android Studio.
+- **Start an iOS simulator** (macOS with Xcode).
+
+A paired phone reconnects when it is back on the network with Wireless debugging on, while the Devices view or the Add Device page is visible. Phones connected by USB cable need no setup beyond USB debugging.
 
 ### 3. Icons for vscode-icons
 
@@ -44,11 +42,8 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 ## Commands
 
 - `Flutter Wise: New Flutter Project`
+- `Flutter Wise: Add Device`
 - `Flutter Wise: Refresh Devices`
-- `Flutter Wise: Connect Device`
-- `Flutter Wise: Connect Device by IP`
-- `Flutter Wise: Connect Device by QR`
-- `Flutter Wise: Connect Device by Pairing Code`
 - `Flutter Wise: Add Icons to vscode-icons`
 - `Flutter Wise: Remove Icons from vscode-icons`
 
@@ -56,15 +51,17 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 
 - VS Code `1.77.0` or newer
 - Flutter SDK for creating projects
-- Android platform-tools (`adb`) installed for device features
+- Android platform-tools (`adb`) for Android phones and emulators
+- Android Emulator to start Android emulators
+- Xcode to start iOS simulators
 - vscode-icons for the icons
 
-`adb` is resolved from:
+`adb` and `emulator` are looked up in:
 
 1. `ANDROID_SDK_ROOT` / `ANDROID_HOME`
 2. VS Code settings: `android.androidSdkPath` or `flutter.androidSdkPath`
-3. macOS default: `~/Library/Android/sdk`
-4. PATH fallback (`adb`)
+3. the default Android SDK folder for your system
+4. `PATH`
 
 ## Installation
 
@@ -83,3 +80,5 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 ## License
 
 MIT (see `LICENSE`).
+
+QR codes are made with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), Copyright (c) 2009 Kazuhiko Arase, MIT.

@@ -1,7 +1,7 @@
 {
   "name": "flutter-wise",
   "displayName": "Flutter Wise",
-  "description": "Create Flutter projects and connect Android devices from VS Code, with Flutter icons for vscode-icons",
+  "description": "Create Flutter projects, pair Android phones over Wi-Fi and start emulators from VS Code, with Flutter icons for vscode-icons",
   "version": "0.0.5",
   "publisher": "wiseframework",
   "icon": "assets/product/logo.png",
@@ -17,9 +17,10 @@
   ],
   "keywords": [
     "flutter",
-    "adb",
     "android",
-    "devices",
+    "emulator",
+    "ios simulator",
+    "wireless debugging",
     "vscode-icons"
   ],
   "activationEvents": [
@@ -36,24 +37,24 @@
         "title": "Flutter Wise: New Flutter Project"
       },
       {
+        "command": "flutterWise.devices.add",
+        "title": "Flutter Wise: Add Device",
+        "icon": "$(add)"
+      },
+      {
         "command": "flutterWise.devices.refresh",
-        "title": "Flutter Wise: Refresh Devices"
+        "title": "Flutter Wise: Refresh Devices",
+        "icon": "$(refresh)"
       },
       {
-        "command": "flutterWise.devices.connect",
-        "title": "Flutter Wise: Connect Device"
+        "command": "flutterWise.devices.disconnect",
+        "title": "Disconnect",
+        "icon": "$(debug-disconnect)"
       },
       {
-        "command": "flutterWise.devices.connect.ip",
-        "title": "Flutter Wise: Connect Device by IP"
-      },
-      {
-        "command": "flutterWise.devices.connect.qr",
-        "title": "Flutter Wise: Connect Device by QR"
-      },
-      {
-        "command": "flutterWise.devices.connect.pair",
-        "title": "Flutter Wise: Connect Device by Pairing Code"
+        "command": "flutterWise.devices.stop",
+        "title": "Stop",
+        "icon": "$(debug-stop)"
       },
       {
         "command": "flutterWise.icons.apply",
@@ -64,6 +65,42 @@
         "title": "Flutter Wise: Remove Icons from vscode-icons"
       }
     ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "flutterWise.devices.disconnect",
+          "when": "false"
+        },
+        {
+          "command": "flutterWise.devices.stop",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "flutterWise.devices.add",
+          "when": "view == flutterWiseDevicesView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "flutterWise.devices.refresh",
+          "when": "view == flutterWiseDevicesView",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "flutterWise.devices.disconnect",
+          "when": "view == flutterWiseDevicesView && viewItem == wifi",
+          "group": "inline"
+        },
+        {
+          "command": "flutterWise.devices.stop",
+          "when": "view == flutterWiseDevicesView && viewItem =~ /^(emulator|simulator)$/",
+          "group": "inline"
+        }
+      ]
+    },
     "viewsContainers": {
       "activitybar": [
         {
@@ -83,7 +120,6 @@
         {
           "id": "flutterWiseDevicesView",
           "name": "Devices",
-          "type": "webview",
           "initialSize": 4
         },
         {
@@ -98,6 +134,10 @@
       {
         "view": "flutterWiseNewProjectView",
         "contents": "[New Flutter Project](command:flutterWise.newProject.open)"
+      },
+      {
+        "view": "flutterWiseDevicesView",
+        "contents": "No active devices.\n[Add Device](command:flutterWise.devices.add)"
       }
     ],
     "capabilities": {
@@ -130,6 +170,7 @@
     "esbuild": "^0.27.2",
     "eslint": "^9.39.2",
     "npm-run-all": "^4.1.5",
+    "qrcode-generator": "^2.0.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.54.0"
   }

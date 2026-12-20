@@ -1,0 +1,224 @@
+:root {
+  --border: var(
+    --vscode-widget-border,
+    color-mix(in srgb, var(--vscode-foreground) 18%, transparent)
+  );
+  --muted: var(--vscode-descriptionForeground);
+  --on: var(--vscode-testing-iconPassed, var(--vscode-foreground));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 32px 24px 48px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  line-height: 1.45;
+}
+
+main {
+  display: grid;
+  gap: 32px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.85em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+h2 + .hint {
+  margin-top: 0;
+}
+
+.problem {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vscode-inputValidation-warningBorder, var(--border));
+  border-radius: 6px;
+  background: var(--vscode-inputValidation-warningBackground, transparent);
+  color: var(--vscode-inputValidation-warningForeground, inherit);
+}
+
+.pair {
+  display: flex;
+  gap: 28px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Scanners need dark on light with a margin, whatever the theme. */
+.qr {
+  flex: 0 0 auto;
+  align-self: start;
+  width: 212px;
+  height: 212px;
+  padding: 16px;
+  border-radius: 6px;
+  background: white;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+ol,
+details ul {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+ol li + li,
+details li + li {
+  margin-top: 6px;
+}
+
+.status {
+  margin: 14px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+ol[hidden] + .status {
+  margin-top: 0;
+}
+
+.status.error {
+  color: var(--vscode-errorForeground);
+}
+
+.status.done {
+  color: var(--on);
+}
+
+details {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+details ul {
+  margin-top: 8px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  list-style: none;
+}
+
+.list:empty {
+  display: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--muted);
+}
+
+.on .detail {
+  color: var(--on);
+}
+
+.list button {
+  flex: 0 0 auto;
+  min-width: 92px;
+  margin-left: auto;
+}
+
+button {
+  height: 28px;
+  padding: 0 14px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+button.secondary {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+button.secondary:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 16px 32px;
+  }
+
+  .pair {
+    flex-direction: column;
+  }
+}
