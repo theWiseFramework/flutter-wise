@@ -6,7 +6,7 @@ plugins {
 }
 
 // Without this file, the app is signed with this computer's debug key. See README.md.
-val signing = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
+val signing = rootProject.file("key.properties").takeIf { it.exists() }?.let { file ->
     Properties().apply { file.inputStream().use(::load) }
 }
 

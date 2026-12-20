@@ -44,8 +44,13 @@ fs.mkdirSync(target, { recursive: true });
 fs.copyFileSync(path.join(output, outputFile), path.join(target, "helper.apk"));
 fs.writeFileSync(path.join(target, "helper.json"), JSON.stringify({ versionCode }));
 
-if (!fs.existsSync(path.join(project, "keystore.properties"))) {
-  console.warn(
-    "\nThe helper app is signed with this computer's debug key. Set up a release key before publishing: see phone-helper/README.md.\n",
-  );
+if (!fs.existsSync(path.join(project, "key.properties"))) {
+  const message =
+    "The helper app is signed with this computer's debug key. Set up a release key before publishing: see phone-helper/README.md.";
+  // A release with a different key can't update the app on people's phones.
+  if (process.env.CI) {
+    console.error(`\n${message}\n`);
+    process.exit(1);
+  }
+  console.warn(`\n${message}\n`);
 }

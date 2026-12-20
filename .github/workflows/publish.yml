@@ -1,0 +1,109 @@
+# Publishes the extension to the VS Code Marketplace and Open VSX when a
+# version tag such as v0.0.6 is pushed. Both stores trust this workflow by its
+# file name, so don't rename it. See .github/RELEASING.md.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  # The Open VSX namespace, which differs from the Marketplace publisher.
+  OPEN_VSX_NAMESPACE: theWiseframework
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # The version in phone-helper/gradle/gradle-daemon-jvm.properties.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Check the version
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $version."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Test
+        run: xvfb-run -a npm test
+
+      - name: Set up the Android signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::The ANDROID_KEYSTORE_BASE64 secret is missing. See .github/RELEASING.md."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/flutter_wise.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/flutter_wise.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > phone-helper/key.properties
+
+      # Also builds the Android app, through vscode:prepublish.
+      - name: Package for the VS Code Marketplace
+        run: npx --yes @vscode/vsce@4.1.1 package --out marketplace.vsix
+
+      - name: Package for Open VSX
+        run: |
+          npm pkg set publisher="$OPEN_VSX_NAMESPACE"
+          npx --yes @vscode/vsce@4.1.1 package --out open-vsx.vsix
+          git checkout package.json
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f phone-helper/key.properties "$RUNNER_TEMP/flutter_wise.jks"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: packages
+          path: "*.vsix"
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # Add required reviewers to this environment in GitHub to approve each
+    # release before it goes out.
+    environment: release
+    permissions:
+      contents: read
+      # Lets the stores check that this workflow is the one they trust.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: packages
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Publish to the VS Code Marketplace
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath marketplace.vsix
+
+      - name: Publish to Open VSX
+        run: npx --yes ovsx@1.5.0 publish open-vsx.vsix --trusted-publishing

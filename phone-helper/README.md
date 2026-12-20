@@ -32,21 +32,21 @@ Raise `versionCode` in `app/build.gradle.kts` with every change. The extension c
 
 ## Signing
 
-Without a release key, the app is signed with your computer's debug key. That is fine for development, but **set up a release key before publishing**. Phones only accept updates signed with the same key, so if it changes, everyone has to uninstall the app first.
+Without a release key, the app is signed with your computer's debug key. That is fine for development, but **releases must use the release key**. Phones only accept updates signed with the same key, so if it changes, everyone has to uninstall the app first. The release workflow refuses to publish without it.
 
 Make a key once:
 
 ```bash
-keytool -genkeypair -keystore phone-helper/release.jks -alias helper -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -keystore flutter_wise.jks -alias flutter_wise -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Then create `phone-helper/keystore.properties`:
+Keep it outside the repository, then create `phone-helper/key.properties`:
 
 ```properties
-storeFile=release.jks
+storeFile=/full/path/to/flutter_wise.jks
 storePassword=...
-keyAlias=helper
+keyAlias=flutter_wise
 keyPassword=...
 ```
 
-Git ignores both files. Back them up somewhere safe: a lost key can't be replaced.
+Git ignores this file. Back up the key and its passwords somewhere safe: a lost key can't be replaced. For releases from GitHub, see [RELEASING.md](../.github/RELEASING.md).

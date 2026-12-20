@@ -4,6 +4,6 @@
 build/
 local.properties
 # Signing secrets. Never commit these.
-keystore.properties
+key.properties
 *.jks
 *.keystore
