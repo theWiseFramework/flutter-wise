@@ -1,7 +1,9 @@
 import * as vscode from "vscode";
+import { registerBuilds } from "./builds/panel";
 import { registerDevices } from "./devices";
 import { registerEnvEditor } from "./env/editor";
 import { registerIcons } from "./icons/vscodeIcons";
+import { registerLaunchEditor } from "./launch/editor";
 import { registerNewProject } from "./newProject/panel";
 import { FlutterWiseSidebarProvider } from "./sidebar/home/webviewProvider";
 
@@ -10,6 +12,8 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(...disposables);
   context.subscriptions.push(...registerNewProject(context));
   context.subscriptions.push(...registerEnvEditor(context));
+  context.subscriptions.push(...registerLaunchEditor(context, devices));
+  context.subscriptions.push(...registerBuilds(context, devices));
 
   // Each entry is one switch in the sidebar's Settings section.
   const sidebar = new FlutterWiseSidebarProvider(context.extensionUri, devices, [

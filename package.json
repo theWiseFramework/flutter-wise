@@ -72,6 +72,21 @@
         "command": "flutterWise.env.openView",
         "title": "Flutter Wise: Open Environments View",
         "icon": "$(table)"
+      },
+      {
+        "command": "flutterWise.launch.openView",
+        "title": "Flutter Wise: Open Launch View",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "flutterWise.launch.configure",
+        "title": "Flutter Wise: Set Up Launch Configurations",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "flutterWise.builds.open",
+        "title": "Flutter Wise: Show Builds",
+        "icon": "$(package)"
       }
     ],
     "customEditors": [
@@ -81,6 +96,16 @@
         "selector": [
           {
             "filenamePattern": "**/env/*.json"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "flutterWise.launchEditor",
+        "displayName": "Flutter Wise Launch Configurations",
+        "selector": [
+          {
+            "filenamePattern": "**/.vscode/launch.json"
           }
         ],
         "priority": "default"
@@ -99,6 +124,18 @@
         {
           "command": "flutterWise.env.openView",
           "when": "resourcePath =~ /[\\\\/]env[\\\\/][^\\\\/]+\\.json$/"
+        },
+        {
+          "command": "flutterWise.launch.openView",
+          "when": "flutterWise.isFlutterProject && resourcePath =~ /[\\\\/]\\.vscode[\\\\/]launch\\.json$/"
+        },
+        {
+          "command": "flutterWise.launch.configure",
+          "when": "flutterWise.isFlutterProject"
+        },
+        {
+          "command": "flutterWise.builds.open",
+          "when": "flutterWise.isFlutterProject"
         }
       ],
       "editor/title": [
@@ -106,6 +143,23 @@
           "command": "flutterWise.env.openView",
           "when": "resourcePath =~ /[\\\\/]env[\\\\/][^\\\\/]+\\.json$/ && activeEditor == workbench.editors.files.textFileEditor",
           "group": "navigation"
+        },
+        {
+          "command": "flutterWise.launch.openView",
+          "when": "flutterWise.isFlutterProject && resourcePath =~ /[\\\\/]\\.vscode[\\\\/]launch\\.json$/ && activeEditor == workbench.editors.files.textFileEditor",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "flutterWise.builds.open",
+          "when": "flutterWise.isFlutterProject && explorerResourceIsFolder && resourceFilename == build",
+          "group": "navigation@9"
+        },
+        {
+          "command": "flutterWise.launch.openView",
+          "when": "flutterWise.isFlutterProject && resourcePath =~ /[\\\\/]\\.vscode[\\\\/]launch\\.json$/",
+          "group": "navigation@9"
         }
       ],
       "view/title": [
@@ -168,5 +222,8 @@
     "qrcode-generator": "^2.0.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
   }
 }

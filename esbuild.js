@@ -34,6 +34,9 @@ async function main() {
 		sourcemap: !production,
 		sourcesContent: false,
 		platform: 'node',
+		// Prefer ES module builds: some packages' UMD builds (jsonc-parser)
+		// load their own files with require() calls esbuild can't follow.
+		mainFields: ['module', 'main'],
 		outfile: 'dist/extension.js',
 		external: ['vscode'],
 		logLevel: 'silent',
