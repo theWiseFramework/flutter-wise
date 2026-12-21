@@ -91,13 +91,13 @@ The icons apply to every project, because vscode-icons builds one theme for all 
 ### Visual Studio Marketplace
 
 1. Open **Extensions** in VS Code.
-2. Search for `Flutter Wise`.
+2. Search for `Flutterwise`.
 3. Click **Install**.
 
 ### Open VSX
 
 1. Open extensions in your Open VSX-based editor (for example, VSCodium).
-2. Search for `Flutter Wise`.
+2. Search for `Flutterwise`.
 3. Click **Install**.
 
 ## License

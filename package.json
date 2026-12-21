@@ -1,9 +1,9 @@
 {
-  "name": "flutter-wise",
-  "displayName": "Flutter Wise",
+  "name": "flutterwise",
+  "displayName": "Flutterwise",
   "description": "Create Flutter projects, pair Android phones over Wi-Fi and mirror their screens and start emulators from VS Code, with Flutter icons for vscode-icons",
-  "version": "0.0.5",
-  "publisher": "wiseframework",
+  "version": "0.0.1",
+  "publisher": "lewiseman",
   "icon": "assets/product/logo.png",
   "repository": {
     "type": "git",
